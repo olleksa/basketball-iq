@@ -1,0 +1,102 @@
+/* VOICE: тренерский, бодрый, короткими фразами для 12 лет
+   IDEA: табло спортзала и тренерская доска с фишками
+   PICTURE: паркетная площадка с игроками-фишками, крупно сверху
+   COLOUR and TYPE: клён паркета, зелёная трёхсекундная, синие мы, красные соперники, оранжевый мяч; Russo One + Rubik
+   LAYOUT: одна колонка до 640px, таймер сверху, площадка, варианты кнопками ниже */
+:root{color-scheme:light dark;--bg:light-dark(#f4ede2,#15110d);--ink:light-dark(#1d1712,#f3eadc);--mut:light-dark(#6b5d4f,#b8a893);--card:light-dark(#fffaf2,#221b15);--line:light-dark(#e1d4bf,#3a2f25);--ball:#f26b1d;--us:#1f5bd6;--them:#d23b2f;--key:#1c6b4f;--gold:#f5b81b;--ok:#178a55;--bad:#c93a2f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:"Russo One",Rubik,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:12px max(4vw,14px) 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:8px;padding:10px 0 12px;flex-wrap:wrap}
+.top h1{font-size:20px;flex:1 1 160px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-weight:700;font-size:14px;white-space:nowrap;min-height:34px}
+.langs{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--card)}
+.langs button{border:0;background:none;padding:6px 10px;font-weight:700;font-size:13px;min-height:34px;min-width:40px}
+.langs button.on{background:var(--ink);color:var(--bg)}
+.xpbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ball),var(--gold));transition:width .6s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mut{color:var(--mut);font-size:14px}
+
+/* quiz: timer on top */
+.qtop{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;margin:-6px 0 4px}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tlabel{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-top:8px}
+.tlabel b{font-family:"Russo One",sans-serif;font-weight:400;font-variant-numeric:tabular-nums}
+.timer{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.timer i{display:block;height:100%;background:var(--ball);transition:background .3s}
+.timer.warn i{background:var(--bad)}
+.timer.off i{background:var(--mut)}
+.court{width:100%;display:block;border-radius:14px;max-height:46vh;touch-action:manipulation;box-shadow:0 6px 18px -8px rgba(60,30,0,.45)}
+.board{display:flex;justify-content:space-between;gap:8px;background:#111;color:#ffcf4a;font-family:"Russo One",sans-serif;border-radius:10px;padding:7px 12px;margin:10px 0 0;font-size:14px;flex-wrap:wrap}
+.board .side{color:#fff}
+.q{font-size:18px;font-weight:500;margin:12px 0 10px}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--ball)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:5px solid var(--ok);animation:pop .35s}
+.fb.bad{border-left-color:var(--bad)}
+.fb h2{font-size:20px;margin-bottom:6px}
+.src{color:var(--mut);font-size:13px;margin-top:8px}
+.big{display:block;width:100%;background:var(--ball);color:#fff;border:0;border-radius:12px;padding:14px;font-family:"Russo One",sans-serif;font-size:18px;margin-top:12px;min-height:50px}
+.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#111;color:#ffcf4a;padding:10px 18px;border-radius:12px;font-family:"Russo One",sans-serif;z-index:9;animation:pop .3s;max-width:92vw;text-align:center}
+
+/* home */
+.hero{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.hero h2{font-size:26px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.mode{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.mode b{font-family:"Russo One",sans-serif;font-weight:400;font-size:17px}
+.mode span{font-size:13px;color:var(--mut)}
+.mode.main{grid-column:1/-1;background:var(--key);color:#fff;border:0}
+.mode.main span{color:#d9efe5}
+.mode.boss{background:#111;color:#ffcf4a;border:0}.mode.boss span{color:#cfc4a8}
+.mode:disabled{opacity:.55;cursor:not-allowed}
+
+/* skills, badges, cards, road */
+.sk{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.sk .xpbar{height:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);font-size:14px}
+.badge b{display:block;font-family:"Russo One",sans-serif;font-weight:400;font-size:15px}
+.badge.off{opacity:.42}
+.wcard{border-radius:16px;padding:16px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.wcard::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--ball);opacity:.16}
+.wcard b{font-family:"Russo One",sans-serif;font-weight:400;font-size:17px;display:block;margin-bottom:4px}
+.wcard.off{opacity:.5}
+.road{display:grid;gap:6px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;font-size:15px}
+.step i{font-style:normal;font-family:"Russo One",sans-serif;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:13px}
+.step.done i{background:var(--ok);color:#fff}
+.step.cur{background:color-mix(in srgb,var(--ball) 16%,var(--card));font-weight:700}
+.step.cur i{background:var(--ball);color:#fff}
+.step span.mut{white-space:nowrap}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent}
+.sw.on{border-color:var(--gold)}
+.sw:disabled{opacity:.3}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+h2.sec{font-size:20px;margin:22px 0 10px}
+input[type=number]{font:inherit;font-size:16px;width:80px;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+
+/* onboarding, chest */
+.onb{text-align:center;padding:24px 18px}
+.onb h2{font-size:30px;margin:10px 0}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ball)}
+.chest{text-align:center;margin-top:12px}
+.chest svg{animation:wob 1.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-4deg) scale(1.04)}}
+@media(max-width:420px){.modes{grid-template-columns:minmax(0,1fr)}.sk{grid-template-columns:100px minmax(0,1fr) 40px}}
