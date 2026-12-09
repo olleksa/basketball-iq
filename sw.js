@@ -1,8 +1,8 @@
 /* Offline cache. Bump VERSION whenever you change any file. */
-const VERSION = 'bbiq-v2';
-const FILES = ['./', 'index.html', 'css/style.css', 'js/data.js', 'js/app.js',
-  'js/i18n/ru.js', 'js/i18n/fi.js', 'js/i18n/en.js', 'manifest.webmanifest',
-  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = 'bbiq-v3';
+const FILES = ['./', 'index.html', 'style.css', 'data.js', 'app.js',
+  'ru.js', 'fi.js', 'en.js', 'manifest.webmanifest',
+  'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

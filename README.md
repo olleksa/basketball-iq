@@ -24,7 +24,7 @@ The **timer is always at the top** of the question screen. In normal modes it sh
 - A small surprise reward after the daily practice.
 - No ads, no accounts, no chat, no data leaves the device.
 
-See [`docs/DESIGN.md`](docs/DESIGN.md) for the reasoning behind these choices.
+See [`DESIGN.md`](DESIGN.md) for the reasoning behind these choices.
 
 ## Run it locally
 
@@ -37,21 +37,33 @@ python3 -m http.server 8000
 
 (Opening `index.html` directly from disk also works, but the offline app feature needs a server.)
 
+## Publish on GitHub Pages
+
+1. Create a new repository and upload all files (there are no folders — just drag all files into **Add file → Upload files**).
+2. In the repository go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **Deploy from a branch**, then branch `main`, folder `/ (root)`, and press **Save**.
+4. After a minute the game is live at `https://<your-username>.github.io/<repo-name>/`.
+5. On the phone open that link → browser menu → **Add to Home screen**. It now opens like an app.
+
+When you change files later, also bump `VERSION` in `sw.js` so phones pick up the update.
+
 ## Project structure
+
+All files sit in one folder (easy to upload from a phone):
 
 ```
 index.html              page shell
-css/style.css           all styles
-js/data.js              situations, court positions, levels, badges, colours
-js/i18n/ru.js fi.js en.js   all texts, one file per language
-js/app.js               game logic
-sw.js, manifest.webmanifest, icons/   installable offline app
-docs/DESIGN.md          gamification and learning design notes
+style.css               all styles
+data.js                 situations, court positions, levels, badges, colours
+ru.js fi.js en.js       all texts, one file per language
+app.js                  game logic
+sw.js, manifest.webmanifest, icon.svg, icon-192.png, icon-512.png   installable offline app
+DESIGN.md               gamification and learning design notes
 ```
 
 ## Add your own situation (e.g. your team's plays)
 
-1. In `js/data.js` add an object to `BBIQ.SCENARIOS`:
+1. In `data.js` add an object to `BBIQ.SCENARIOS`:
    ```js
    {id:'myplay', sk:'atk', s:'a', d:1, src:'coach', card:'c1', c:1,
     u:[[250,290,'1','yb'],[100,200,'2']],   // our players: x, y, number, flags (y = you, b = ball)
@@ -59,7 +71,7 @@ docs/DESIGN.md          gamification and learning design notes
     a:[[100,200,180,80,'m']]}                // optional arrows: m = run, p = pass
    ```
    The court is 500×400 with the basket at the top centre (250, 40). `c` is the index of the correct option (0–3).
-2. Add the texts with the same `id` to **all three** files in `js/i18n/` under `sc:`
+2. Add the texts with the same `id` to **all three** files in `ru.js`, `fi.js`, `en.js` under `sc:`
    (`q` question, `o` four options, `e` explanation, optional `b` scoreboard line).
 
 ## Content sources and credits
@@ -80,6 +92,6 @@ Code: MIT (see `LICENSE`).
 
 ---
 
-**RU:** Тренажёр баскетбольного мышления для юного игрока. Чтобы опубликовать: загрузите файлы в репозиторий GitHub → Settings → Pages → Source: GitHub Actions. На телефоне откройте ссылку и выберите «На экран Домой».
+**RU:** Тренажёр баскетбольного мышления для юного игрока. Чтобы опубликовать: загрузите файлы в репозиторий GitHub → Settings → Pages → Source: Deploy from a branch → main → /(root). На телефоне откройте ссылку и выберите «На экран Домой».
 
-**FI:** Koripallon pelinäkemystä harjoittava peli nuorelle pelaajalle. Julkaisu: lataa tiedostot GitHub-repositorioon → Settings → Pages → Source: GitHub Actions. Avaa linkki puhelimella ja valitse ”Lisää aloitusnäyttöön”.
+**FI:** Koripallon pelinäkemystä harjoittava peli nuorelle pelaajalle. Julkaisu: lataa tiedostot GitHub-repositorioon → Settings → Pages → Source: Deploy from a branch → main → /(root). Avaa linkki puhelimella ja valitse ”Lisää aloitusnäyttöön”.
