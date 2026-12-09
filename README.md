@@ -37,17 +37,6 @@ python3 -m http.server 8000
 
 (Opening `index.html` directly from disk also works, but the offline app feature needs a server.)
 
-## Publish on GitHub Pages
-
-1. Create a new repository and upload all files from this folder (keep the folder structure).
-2. In the repository go to **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **GitHub Actions**. The workflow in `.github/workflows/pages.yml` publishes the site on every push to `main`.
-   *(Alternatively choose “Deploy from a branch” → `main` → `/ (root)`.)*
-4. After a minute the game is live at `https://<your-username>.github.io/<repo-name>/`.
-5. On the phone open that link → browser menu → **Add to Home screen**. It now opens like an app.
-
-When you change files later, also bump `VERSION` in `sw.js` so phones pick up the update.
-
 ## Project structure
 
 ```
